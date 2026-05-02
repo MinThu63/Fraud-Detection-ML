@@ -140,6 +140,9 @@ python src/predict.py
 ## Screenshots
 
 ### Model Evaluation
+
+How well the model performs on 2,000 unseen transactions. Precision tells us how many fraud flags were correct. Recall tells us how many real frauds were caught. The model catches 90 out of 100 frauds while only raising 29 false alarms.
+
 ```
 Classification Report:
               precision    recall  f1-score   support
@@ -157,6 +160,9 @@ ROC-AUC Score: 0.9882
 ```
 
 ### Sample Predictions
+
+The model takes a transaction's details and outputs a fraud probability. Transaction #18 has multiple red flags (international + online shopping) so the model flags it at 77.5% confidence. Transaction #1 looks normal despite being international — the low amount keeps it safe.
+
 ```
 Transaction #18:
   Amount: $208.91 | Hour: 12:00 | Category: online_shopping | International: Yes
@@ -168,6 +174,9 @@ Transaction #1:
 ```
 
 ### Feature Importance
+
+Shows what the model relies on most when making decisions. Transaction amount is the strongest signal (16%), followed by whether the transaction is international (12.5%) and whether it happens at night (10%). This matches real-world fraud patterns.
+
 ```
   amount                    0.1608 ████████
   amount_log                0.1268 ██████
