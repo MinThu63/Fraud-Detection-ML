@@ -1,0 +1,17 @@
+# Data files (large)
+data/transactions.csv
+data/fraud_model.pkl
+data/eda_charts.png
+
+# SQL files
+sql/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pkl
+
+# Environment
+.env
+venv/
